@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1730">
+  <title>My App — Download</title>
+  <style>
+    :root{--bg:#081326;--panel:#102342;--cyan:#31bdf2;--text:#f4f8ff;--muted:#a8b8d0}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#193d70 0,#0d2141 42%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    header{height:82px;background:#102442;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 900px)/2));}
+    .brand{display:flex;align-items:center;gap:13px;font-size:25px;font-weight:800;letter-spacing:.2px}
+    .logo{width:48px;height:48px;border-radius:14px;background:#050e20;border:1px solid #20c9ef66;display:grid;place-items:center;color:#24e8ef;font-size:27px;box-shadow:0 0 20px #16cde833}
+    .topbtn{background:var(--cyan);color:#06203a;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:15px}
+    main{width:min(760px,calc(100% - 34px));margin:0 auto;text-align:center;padding:70px 0 55px}
+    .appicon{width:132px;height:132px;margin:0 auto 34px;border-radius:30px;background:#050e20;border:1px solid #27c9ef55;display:grid;place-items:center;font-size:64px;color:#27e6ee;box-shadow:0 18px 55px #0005}
+    h1{font-size:clamp(32px,7vw,52px);line-height:1.2;margin:0 0 20px;font-weight:850}
+    h1 span{color:var(--cyan)}
+    .subtitle{font-size:clamp(16px,3.7vw,21px);line-height:1.8;color:var(--muted);margin:0 auto 48px;max-width:650px}
+    .download{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:82px;border-radius:23px;background:var(--cyan);color:#05213b;text-decoration:none;font-size:25px;font-weight:850;box-shadow:0 12px 35px #20b9f033;transition:.2s}
+    .download:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .how{display:block;margin-top:18px;padding:22px;border:1px solid #ffffff20;background:#ffffff09;border-radius:22px;color:#eaf3ff;text-decoration:none;font-size:21px;font-weight:750}
+    .meta{margin:38px 0 70px;color:var(--muted);font-size:18px}
+    .meta b{color:#eaf4ff}
+    .info{background:#132846;border:1px solid #ffffff20;border-radius:24px;padding:25px;text-align:left;box-shadow:0 18px 50px #0003}
+    .infohead{display:flex;gap:9px;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:18px;color:#a8bbd5;font-family:monospace;font-size:18px}
+    .dot{width:11px;height:11px;border-radius:50%;background:#37d8a0}
+    .info h2{font-size:19px;margin:20px 0 10px}
+    .info p{color:var(--muted);line-height:1.8;margin:0}
+    .notice{margin-top:22px;font-size:13px;color:#8398b6}
+    @media(max-width:520px){header{height:72px;padding:0 17px}.brand{font-size:21px}.logo{width:42px;height:42px}.topbtn{padding:11px 14px;font-size:14px}main{padding-top:54px}.appicon{width:112px;height:112px}.download{font-size:20px;min-height:72px}.how{font-size:18px}.meta{font-size:15px;margin-bottom:48px}.info{padding:20px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">⬡</div><span id="brandName">My App</span></div>
+    <a class="topbtn" href="#download">ডাউনলোড</a>
+  </header>
+
+  <main>
+    <div class="appicon" id="appIcon">⬡</div>
+    <h1 id="headline">অ্যাপটি ডাউনলোড করুন</h1>
+    <p class="subtitle" id="description">আপনার অ্যাপের বিবরণ এখানে লিখুন। ব্যবহারকারীরা এই পেজ থেকে শুধু অ্যাপটি ডাউনলোড করতে পারবেন।</p>
+
+    <a class="download" id="download" href="YOUR_DIRECT_APK_DOWNLOAD_LINK" download>
+      <span aria-hidden="true">⬇</span> APK ডাউনলোড করুন
+    </a>
+    <a class="how" href="#details">অ্যাপ সম্পর্কে জানুন</a>
+
+    <div class="meta">
+      ভার্সন <b id="version">1.0</b> &nbsp;•&nbsp;
+      <b id="size">APK</b> &nbsp;•&nbsp;
+      Android <b id="android">7.0+</b>
+    </div>
+
+    <section class="info" id="details">
+      <div class="infohead"><span class="dot"></span><span>APP — INFORMATION</span></div>
+      <h2>সহজে ডাউনলোড করুন</h2>
+      <p>ডাউনলোড বাটনে চাপ দিলেই APK ফাইল ডাউনলোড শুরু হবে। এই ওয়েবসাইটে কোনো লগইন বা রেজিস্ট্রেশনের প্রয়োজন নেই।</p>
+    </section>
+    <div class="notice">© <span id="year"></span> <span id="footerName">My App</span> — All rights reserved.</div>
+  </main>
+
+  <script>
+    /*
+      নিজের তথ্য বসান:
+      1) APP_NAME: অ্যাপ/ওয়েবসাইটের নাম
+      2) APK_URL: আপনার আপলোড করা APK ফাইলের সরাসরি ডাউনলোড লিংক
+      3) VERSION, DESCRIPTION ইত্যাদি প্রয়োজনমতো বদলান
+    */
+    const APP_NAME = "My App";
+    const APK_URL = "YOUR_DIRECT_APK_DOWNLOAD_LINK";
+    const VERSION = "1.0";
+    const ANDROID = "7.0+";
+    const DESCRIPTION = "আপনার অ্যাপের বিবরণ এখানে লিখুন। ব্যবহারকারীরা এই পেজ থেকে শুধু অ্যাপটি ডাউনলোড করতে পারবেন।";
+
+    document.title = APP_NAME + " — Download";
+    document.getElementById("brandName").textContent = APP_NAME;
+    document.getElementById("footerName").textContent = APP_NAME;
+    document.getElementById("version").textContent = VERSION;
+    document.getElementById("android").textContent = ANDROID;
+    document.getElementById("description").textContent = DESCRIPTION;
+    document.getElementById("download").href = APK_URL;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (APK_URL === "YOUR_DIRECT_APK_DOWNLOAD_LINK") {
+      document.getElementById("download").addEventListener("click", function(e) {
+        e.preventDefault();
+        alert("প্রথমে HTML ফাইলে APK_URL-এর জায়গায় আপনার APK-এর সরাসরি ডাউনলোড লিংক বসান।");
+      });
+    }
+  </script>
+</body>
+</html>
